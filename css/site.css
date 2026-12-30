@@ -418,3 +418,6 @@ footer .verse-wrap{display:block;margin-top:26px;padding-top:20px;border-top:1px
   .hero-photo::before{left:0;right:0;top:0;bottom:0;transform:none;background:var(--gold);clip-path:polygon(0 44px,100% 0,100% 100%,0 100%)}
   .hero-photo > img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-position:55% 15%;-webkit-mask-image:none;mask-image:none;clip-path:polygon(0 53px,100% 9px,100% 100%,0 100%)}
 }
+.hero-pop{display:none}
+@media (min-width:861px){.hero-photo > img.hero-pop{display:block;clip-path:none;z-index:2;pointer-events:none}}
+@media (max-width:860px){.hero-photo > img.hero-pop{display:block;clip-path:none;z-index:2;pointer-events:none}}
