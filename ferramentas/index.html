@@ -90,7 +90,7 @@
   .file p{margin:0;color:#D9D6CB}
   .file-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
   .file-meta span{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-  .file-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+  .file-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:22px}
   .file .btn{border-radius:999px;min-height:46px;white-space:nowrap;justify-content:center}
   .file .btn.ghost svg{fill:currentColor;stroke:none}
   .file .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -285,7 +285,6 @@
       <div>
         <h2>${esc(f.nome)}</h2>
         <p>${esc(f.desc)}</p>
-        <div class="file-meta"><span>Excel · .xlsx</span><span>${esc(f.tamanho)}</span><span>Grátis</span></div>
         <div class="file-actions">
           <a class="btn" href="${esc(f.arquivo)}" download="${esc(f.baixar)}">${dlIcon}Baixar planilha</a>
           ${f.aula ? `<a class="btn ghost" href="${esc(f.aula)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Assista à aula aqui</a>` : ''}
