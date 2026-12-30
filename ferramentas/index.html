@@ -222,6 +222,24 @@
         </div>
       </article>
 
+      <article class="sim" aria-labelledby="sim3-t">
+        <div class="sim-head">
+          <div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+          <h3 id="sim3-t">Calculadora de meta<small>Descubra quanto você precisa investir todo mês para juntar o valor que deseja.</small></h3>
+        </div>
+        <div class="sim-rate">
+          <div class="sim-fields">
+            <div class="cf-field"><label for="m-meta">Qual a sua meta? (R$)</label><input id="m-meta" class="money" inputmode="decimal" autocomplete="off" value="100.000,00"></div>
+            <div class="cf-field"><label for="m-tx">Qual é a rentabilidade anual? (%)</label><input id="m-tx" inputmode="decimal" autocomplete="off" value="10"></div>
+            <div class="cf-field"><label for="m-n">Quanto tempo? (anos)</label><input id="m-n" inputmode="numeric" autocomplete="off" value="10"></div>
+          </div>
+          <div>
+            <div class="big-result" aria-live="polite"><div class="lbl">Você precisa investir</div><p class="val" id="m-res">–</p></div>
+            <p class="tip" id="m-tip"></p>
+          </div>
+        </div>
+      </article>
+
       <p class="note">As planilhas e simuladores têm finalidade educativa e não são recomendação de investimento. Os resultados são estimativas e não consideram impostos, taxas ou inflação.</p>
     </div>
   </section>
@@ -286,6 +304,8 @@
     else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
     const n = parseFloat(v); return isFinite(n) ? n : 0;
   };
+  // aceita também "20 mil", "1,5 milhão", "100k"
+  const parseMoney = v => { const t = String(v).toLowerCase(); const n = parse(t); return /milh|\bmi\b|\bmm\b/.test(t) ? n*1e6 : /mil|\d\s*k\b/.test(t) ? n*1e3 : n; };
   const pct = n => nf(n, n !== 0 && Math.abs(n) < 0.1 ? 4 : 2) + '%';
 
   // 1) Juros anuais para mensais
@@ -302,7 +322,7 @@
   const C_INV = '#7A766A', C_JUR = '#FFC800';
   const short = n => n >= 1e9 ? nf(n/1e9,1)+' bi' : n >= 1e6 ? nf(n/1e6,1)+' mi' : n >= 1e3 ? nf(n/1e3,0)+' mil' : nf(n,0);
   function comp(){
-    const ini = Math.max(parse($('c-ini').value), 0), ap0 = Math.max(parse($('c-ap').value), 0);
+    const ini = Math.max(parseMoney($('c-ini').value), 0), ap0 = Math.max(parseMoney($('c-ap').value), 0);
     const re = Math.max(parse($('c-re').value), -100) / 100;
     let r = parse($('c-tx').value) / 100; r = Math.max(r, -0.9999);
     const i = $('c-txp').value === 'ano' ? Math.pow(1 + r, 1/12) - 1 : r;
@@ -366,9 +386,24 @@
   }
   ['c-ini','c-ap','c-re','c-tx','c-n'].forEach(id => $(id).addEventListener('input', comp));
   ['c-txp','c-np'].forEach(id => $(id).addEventListener('change', comp));
-  document.querySelectorAll('.money').forEach(inp => inp.addEventListener('blur', () => { inp.value = nf(Math.max(parse(inp.value),0)); }));
+  document.querySelectorAll('.money').forEach(inp => inp.addEventListener('blur', () => { inp.value = nf(Math.max(parseMoney(inp.value),0)); }));
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(comp, 150); });
   comp();
+
+  // 3) Calculadora de meta: aporte mensal necessário (aportes no fim de cada mês)
+  function meta(){
+    const fv = Math.max(parseMoney($('m-meta').value), 0);
+    const r = Math.max(parse($('m-tx').value) / 100, -0.9999);
+    const n = Math.round(Math.max(parse($('m-n').value), 0) * 12);
+    if (!fv || !n){ $('m-res').innerHTML = '–'; $('m-tip').innerHTML = 'Preencha a meta e o tempo para ver o resultado.'; return; }
+    const i = Math.pow(1 + r, 1/12) - 1;
+    const pmt = Math.abs(i) < 1e-12 ? fv / n : fv * i / (Math.pow(1 + i, n) - 1);
+    const inv = pmt * n, jur = fv - inv, anos = n / 12;
+    $('m-res').innerHTML = brl(pmt) + ' <small>por mês</small>';
+    $('m-tip').innerHTML = `Investindo esse valor todo mês por ${nf(anos, anos % 1 ? 1 : 0)} ${anos === 1 ? 'ano' : 'anos'}, você coloca <b>${brl(inv)}</b> do seu bolso${jur > 0 ? ` e os juros completam <b>${brl(jur)}</b>` : ''} para chegar em ${brl(fv)}.`;
+  }
+  ['m-meta','m-tx','m-n'].forEach(id => $(id).addEventListener('input', meta));
+  meta();
 }
 </script>
 </body>
