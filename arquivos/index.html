@@ -108,7 +108,9 @@
   .file p{margin:0;color:#D9D6CB}
   .file-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
   .file-meta span{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-  .file .btn{border-radius:999px;min-height:46px;white-space:nowrap;align-self:flex-start;margin-top:auto}
+  .file-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+  .file .btn{border-radius:999px;min-height:46px;white-space:nowrap;justify-content:center}
+  .file .btn.ghost svg{fill:currentColor;stroke:none}
   .file .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   @media (max-width:1100px){.file-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:860px){.file-grid{grid-template-columns:minmax(0,1fr)}}
@@ -178,13 +180,13 @@
 {
   // Para adicionar ou trocar uma planilha: edite esta lista e coloque o .xlsx nesta mesma pasta (arquivos/).
   const files = [
-    { nome: 'Planilha de Organização Financeira', arquivo: 'planilha-organizacao-financeira.xlsx', tamanho: '28 KB',
+    { nome: 'Planilha de Organização Financeira', arquivo: 'planilha-organizacao-financeira.xlsx', aula: 'https://www.youtube.com/watch?v=BXTAuLDZkpo', tamanho: '28 KB',
       baixar: 'Planilha de Organização Financeira - Primo Pobre.xlsx',
       desc: 'Anote tudo o que entra e o que sai e descubra para onde está indo o seu dinheiro todo mês.' },
-    { nome: 'Planilha de Investimentos', arquivo: 'planilha-investimentos.xlsx', tamanho: '4 MB',
+    { nome: 'Planilha de Investimentos', arquivo: 'planilha-investimentos.xlsx', aula: 'https://www.youtube.com/watch?v=ORJrViimAh8', tamanho: '4 MB',
       baixar: 'Planilha de Investimentos - Primo Pobre.xlsx',
       desc: 'Simule quanto o seu dinheiro pode render com aportes todo mês e descubra a renda que ele pode gerar no futuro.' },
-    { nome: 'Planilha de Comparação de Financiamento e Aluguel', arquivo: 'planilha-financiamento-x-aluguel.xlsx', tamanho: '132 KB',
+    { nome: 'Planilha de Comparação de Financiamento e Aluguel', arquivo: 'planilha-financiamento-x-aluguel.xlsx', aula: 'https://www.youtube.com/watch?v=r9YBGPpqJIU&t=501s', tamanho: '132 KB',
       baixar: 'Planilha de Comparação de Financiamento e Aluguel - Primo Pobre.xlsx',
       desc: 'Compare financiamento pela tabela Price, pela tabela SAC e aluguel, e veja quanto você paga em cada caso, ano a ano.' }
   ];
@@ -198,7 +200,10 @@
         <h2>${esc(f.nome)}</h2>
         <p>${esc(f.desc)}</p>
         <div class="file-meta"><span>Excel · .xlsx</span><span>${esc(f.tamanho)}</span><span>Grátis</span></div>
-        <a class="btn" href="${esc(f.arquivo)}" download="${esc(f.baixar)}">${dlIcon}Baixar planilha</a>
+        <div class="file-actions">
+          <a class="btn" href="${esc(f.arquivo)}" download="${esc(f.baixar)}">${dlIcon}Baixar planilha</a>
+          ${f.aula ? `<a class="btn ghost" href="${esc(f.aula)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Assista à aula aqui</a>` : ''}
+        </div>
       </div>
     </article>`).join('');
 }
