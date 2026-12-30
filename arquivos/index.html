@@ -227,6 +227,7 @@
           <div class="sim-fields">
             <div class="cf-field"><label for="c-ini">Valor inicial (R$)</label><input id="c-ini" class="money" inputmode="decimal" autocomplete="off" value="1.000,00"></div>
             <div class="cf-field"><label for="c-ap">Aporte mensal (R$)</label><input id="c-ap" class="money" inputmode="decimal" autocomplete="off" value="300,00"></div>
+            <div class="cf-field"><label for="c-re">Reajuste anual (%) <small>do aporte mensal</small></label><input id="c-re" inputmode="decimal" autocomplete="off" value="0"></div>
             <div class="cf-field"><label for="c-tx">Taxa de juros (%)</label>
               <div class="pair"><input id="c-tx" inputmode="decimal" autocomplete="off" value="10"><select id="c-txp" aria-label="Período da taxa"><option value="ano" selected>ao ano</option><option value="mes">ao mês</option></select></div></div>
             <div class="cf-field"><label for="c-n">Período</label>
@@ -337,14 +338,16 @@
   const C_INV = '#7A766A', C_JUR = '#FFC800';
   const short = n => n >= 1e9 ? nf(n/1e9,1)+' bi' : n >= 1e6 ? nf(n/1e6,1)+' mi' : n >= 1e3 ? nf(n/1e3,0)+' mil' : nf(n,0);
   function comp(){
-    const ini = Math.max(parse($('c-ini').value), 0), ap = Math.max(parse($('c-ap').value), 0);
+    const ini = Math.max(parse($('c-ini').value), 0), ap0 = Math.max(parse($('c-ap').value), 0);
+    const re = Math.max(parse($('c-re').value), -100) / 100;
     let r = parse($('c-tx').value) / 100; r = Math.max(r, -0.9999);
     const i = $('c-txp').value === 'ano' ? Math.pow(1 + r, 1/12) - 1 : r;
     let n = Math.round(Math.max(parse($('c-n').value), 0));
     if ($('c-np').value === 'anos') n *= 12;
     n = Math.min(n, 1200);
     let bal = ini, inv = ini; const rows = [{p:0, inv, bal}];
-    for (let k = 1; k <= n; k++){ bal = bal*(1+i) + ap; inv += ap; rows.push({p:k, inv, bal}); }
+    // o aporte sobe pelo reajuste anual a cada 12 meses (meses 1-12: valor digitado; 13-24: +reajuste; ...)
+    for (let k = 1; k <= n; k++){ const ap = ap0 * Math.pow(1 + re, Math.floor((k-1)/12)); bal = bal*(1+i) + ap; inv += ap; rows.push({p:k, inv, bal}); }
     $('o-fim').textContent = brl(bal); $('o-inv').textContent = brl(inv); $('o-jur').textContent = brl(bal - inv);
     // agrupa por ano quando o período passa de 24 meses
     const byYear = n > 24;
@@ -397,7 +400,7 @@
       g.addEventListener('mouseleave', () => tip.style.opacity = 0); g.addEventListener('blur', () => tip.style.opacity = 0);
     });
   }
-  ['c-ini','c-ap','c-tx','c-n'].forEach(id => $(id).addEventListener('input', comp));
+  ['c-ini','c-ap','c-re','c-tx','c-n'].forEach(id => $(id).addEventListener('input', comp));
   ['c-txp','c-np'].forEach(id => $(id).addEventListener('change', comp));
   document.querySelectorAll('.money').forEach(inp => inp.addEventListener('blur', () => { inp.value = nf(Math.max(parse(inp.value),0)); }));
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(comp, 150); });
