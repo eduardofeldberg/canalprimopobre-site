@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arquivos do Canal | Primo Pobre</title>
-<meta name="claude:search" content="Página de downloads do site do Primo Pobre com planilhas gratuitas em Excel: organização financeira, investimentos e comparador de financiamento x aluguel. Cada planilha tem um card com descrição e botão para baixar, num visual preto e amarelo.">
-<meta name="description" content="Baixe grátis as planilhas do canal Primo Pobre em Excel: organização financeira, investimentos e comparador de financiamento x aluguel.">
+<meta name="claude:search" content="Página de downloads do site do Primo Pobre com planilhas gratuitas em Excel: organização financeira, investimentos e comparador de financiamento x aluguel, além de simuladores de juros online. Cada planilha tem um card com descrição e botão para baixar, num visual preto e amarelo.">
+<meta name="description" content="Baixe grátis as planilhas do canal Primo Pobre em Excel: organização financeira, investimentos e comparador de financiamento x aluguel, além de simuladores de juros online.">
 <meta name="author" content="Eduardo Feldberg">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B0B0A">
@@ -71,6 +71,7 @@
         <p class="eyebrow">Arquivos do Canal</p>
         <h1 class="disp">Planilhas<br>do Primo Pobre</h1>
         <p class="lead">As planilhas que uso nas aulas do canal, prontas para você baixar e colocar a vida financeira em ordem. Tudo 100% grátis, sem cadastro.</p>
+        <a class="btn ghost" href="#simuladores" style="margin-top:26px;border-radius:999px;color:var(--ink);border-color:var(--ink)">Ir para os simuladores ↓</a>
       </div>
       <div class="sheet-art" aria-hidden="true">
         <svg viewBox="0 0 360 300">
@@ -143,7 +144,108 @@
         <li><b>Abra no Excel</b><span>Funciona no Excel e também no Google Planilhas: lá, é só ir em Arquivo › Importar e escolher o arquivo baixado.</span></li>
         <li><b>Coloque os seus números</b><span>Preencha com os seus valores e acompanhe todo mês. Guarde uma cópia original para começar de novo quando quiser.</span></li>
       </ol>
-      <p class="note">As planilhas e simuladores têm finalidade educativa e não são recomendação de investimento.</p>
+    </div>
+  </section>
+
+  <style>
+  .sims{padding-block:80px}
+  .sims .sec-intro{max-width:60ch;color:#D9D6CB;font-size:1.08rem;margin:18px 0 40px}
+  .sims h2.disp{font-size:clamp(2rem,4.4vw,3.6rem)}
+  .sim{background:var(--coal);border:1px solid var(--line);border-radius:28px;padding:32px;margin-bottom:16px}
+  .sim-head{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+  .sim-head .file-icon{width:56px;height:56px;flex:0 0 auto}
+  .sim-head .file-icon svg{width:24px;height:24px}
+  .sim h3{font-family:var(--display);font-stretch:110%;font-weight:900;text-transform:uppercase;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.05;margin:0}
+  .sim h3 small{display:block;font-family:var(--body);font-stretch:100%;font-weight:500;text-transform:none;font-size:.95rem;color:var(--mute);margin-top:6px;line-height:1.4}
+  .sim-fields{display:grid;gap:16px}
+  .sim .cf-field input,.sim .cf-field select{border-radius:14px;font-size:1.05rem}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px}
+  .sim-rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+  .big-result{background:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+  .big-result .lbl{font-family:var(--display);font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .big-result .val{font-family:var(--display);font-stretch:115%;font-weight:900;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;color:var(--gold);margin:10px 0 0;font-variant-numeric:tabular-nums}
+  .big-result .val small{font-size:.38em;color:var(--paper);font-stretch:100%;letter-spacing:.02em}
+  .tip{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:18px 0 0;color:#D9D6CB;font-size:.95rem}
+  .tip b{color:var(--paper)}
+  .sim-comp{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:start}
+  .tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-bottom:22px}
+  .tile{background:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
+  .tile .lbl{font-family:var(--display);font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .tile .v{font-family:var(--display);font-stretch:105%;font-weight:900;font-size:clamp(1.05rem,1.9vw,1.5rem);margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .tile.main{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .tile.main .lbl{color:var(--ink);opacity:.75}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:#D9D6CB;margin-bottom:8px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+  .chart{position:relative}
+  .chart svg{width:100%;height:auto;display:block;overflow:visible}
+  .chart .axis{fill:var(--mute);font:500 11px var(--body)}
+  .chart .grid{stroke:var(--line);stroke-width:1}
+  .chart .col:hover .hit,.chart .col:focus .hit{fill:rgba(244,242,234,.06)}
+  .chart .col{outline:none}
+  .ctip{position:absolute;pointer-events:none;background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+  .ctip b{font-family:var(--display);font-weight:800}
+  .ctip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+  .sim details{margin-top:18px}
+  .sim summary{cursor:pointer;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .tbl-wrap{max-height:340px;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:14px}
+  .sim table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+  .sim th,.sim td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .sim th:first-child,.sim td:first-child{text-align:left}
+  .sim th{position:sticky;top:0;background:var(--coal);font-family:var(--display);font-weight:800;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .sims .note{margin:28px 0 0;color:var(--mute);font-size:.88rem;max-width:70ch}
+  @media (max-width:900px){.sim-rate,.sim-comp{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.sim{padding:22px}.tiles{grid-template-columns:1fr 1fr}.tile.main{grid-column:1/-1}}
+  </style>
+  <section class="sims" id="simuladores" aria-labelledby="sims-t">
+    <div class="wrap">
+      <p class="eyebrow">Simuladores</p>
+      <h2 id="sims-t" class="disp">Faça as contas<br><span class="hl">aqui mesmo</span></h2>
+      <p class="sec-intro">Sem baixar nada: coloque os seus números e veja o resultado na hora.</p>
+
+      <article class="sim" aria-labelledby="sim1-t">
+        <div class="sim-head">
+          <div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div>
+          <h3 id="sim1-t">Juros anuais para mensais<small>Descubra a taxa ao mês que equivale a uma taxa ao ano.</small></h3>
+        </div>
+        <div class="sim-rate">
+          <div class="sim-fields">
+            <div class="cf-field"><label for="r-anual">Taxa de juros ao ano (%)</label><input id="r-anual" inputmode="decimal" autocomplete="off" value="12"></div>
+          </div>
+          <div>
+            <div class="big-result" aria-live="polite"><div class="lbl">Taxa equivalente</div><p class="val" id="r-mensal">0,95% <small>ao mês</small></p></div>
+            <p class="tip" id="r-tip"></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="sim" aria-labelledby="sim2-t">
+        <div class="sim-head">
+          <div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V10M16 20V6M3 20h18"/><path d="m15 4 3-1 1 3"/></svg></div>
+          <h3 id="sim2-t">Calculadora de juros compostos<small>Veja quanto o seu dinheiro pode virar com o tempo, guardando um pouco todo mês.</small></h3>
+        </div>
+        <div class="sim-comp">
+          <div class="sim-fields">
+            <div class="cf-field"><label for="c-ini">Valor inicial (R$)</label><input id="c-ini" class="money" inputmode="decimal" autocomplete="off" value="1.000,00"></div>
+            <div class="cf-field"><label for="c-ap">Aporte mensal (R$)</label><input id="c-ap" class="money" inputmode="decimal" autocomplete="off" value="300,00"></div>
+            <div class="cf-field"><label for="c-tx">Taxa de juros (%)</label>
+              <div class="pair"><input id="c-tx" inputmode="decimal" autocomplete="off" value="10"><select id="c-txp" aria-label="Período da taxa"><option value="ano" selected>ao ano</option><option value="mes">ao mês</option></select></div></div>
+            <div class="cf-field"><label for="c-n">Período</label>
+              <div class="pair"><input id="c-n" inputmode="numeric" autocomplete="off" value="10"><select id="c-np" aria-label="Unidade do período"><option value="anos" selected>anos</option><option value="meses">meses</option></select></div></div>
+          </div>
+          <div>
+            <div class="tiles" aria-live="polite">
+              <div class="tile main"><div class="lbl">Valor final</div><div class="v" id="o-fim">–</div></div>
+              <div class="tile"><div class="lbl">Total investido</div><div class="v" id="o-inv">–</div></div>
+              <div class="tile"><div class="lbl">Total em juros</div><div class="v" id="o-jur">–</div></div>
+            </div>
+            <div class="legend"><span><i style="background:#7A766A"></i>Dinheiro que você colocou</span><span><i style="background:#FFC800"></i>Juros ganhos</span></div>
+            <div class="chart" id="chart"><div class="ctip" id="ctip" role="status"></div></div>
+            <details><summary>Ver tabela mês a mês / ano a ano</summary><div class="tbl-wrap"><table><thead><tr><th id="t-per">Ano</th><th>Investido</th><th>Juros</th><th>Total</th></tr></thead><tbody id="tbody"></tbody></table></div></details>
+          </div>
+        </div>
+      </article>
+
+      <p class="note">As planilhas e simuladores têm finalidade educativa e não são recomendação de investimento. Os resultados são estimativas e não consideram impostos, taxas ou inflação.</p>
     </div>
   </section>
 
@@ -206,6 +308,100 @@
         </div>
       </div>
     </article>`).join('');
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const nf = (n, d=2) => n.toLocaleString('pt-BR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const brl = n => 'R$ ' + nf(n);
+  const parse = v => {
+    v = String(v).trim().replace(/[^\d,.\-]/g, '');
+    if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
+    const n = parseFloat(v); return isFinite(n) ? n : 0;
+  };
+  const pct = n => nf(n, n !== 0 && Math.abs(n) < 0.1 ? 4 : 2) + '%';
+
+  // 1) Juros anuais para mensais
+  function rate(){
+    const a = Math.max(parse($('r-anual').value), -99.99) / 100;
+    const m = Math.pow(1 + a, 1/12) - 1;
+    $('r-mensal').innerHTML = pct(m*100) + ' <small>ao mês</small>';
+    $('r-tip').innerHTML = a === 0 ? '' :
+      `<b>Não é só dividir por 12.</b> Dividindo, daria ${pct(a*100/12)} ao mês, mas nos juros compostos os juros de cada mês também rendem juros. Por isso a taxa mensal certa é ${pct(m*100)}.`;
+  }
+  $('r-anual').addEventListener('input', rate); rate();
+
+  // 2) Juros compostos
+  const C_INV = '#7A766A', C_JUR = '#FFC800';
+  const short = n => n >= 1e9 ? nf(n/1e9,1)+' bi' : n >= 1e6 ? nf(n/1e6,1)+' mi' : n >= 1e3 ? nf(n/1e3,0)+' mil' : nf(n,0);
+  function comp(){
+    const ini = Math.max(parse($('c-ini').value), 0), ap = Math.max(parse($('c-ap').value), 0);
+    let r = parse($('c-tx').value) / 100; r = Math.max(r, -0.9999);
+    const i = $('c-txp').value === 'ano' ? Math.pow(1 + r, 1/12) - 1 : r;
+    let n = Math.round(Math.max(parse($('c-n').value), 0));
+    if ($('c-np').value === 'anos') n *= 12;
+    n = Math.min(n, 1200);
+    let bal = ini, inv = ini; const rows = [{p:0, inv, bal}];
+    for (let k = 1; k <= n; k++){ bal = bal*(1+i) + ap; inv += ap; rows.push({p:k, inv, bal}); }
+    $('o-fim').textContent = brl(bal); $('o-inv').textContent = brl(inv); $('o-jur').textContent = brl(bal - inv);
+    // agrupa por ano quando o período passa de 24 meses
+    const byYear = n > 24;
+    const pts = byYear ? rows.filter(x => x.p % 12 === 0 || x.p === n).filter(x => x.p > 0) : rows.filter(x => x.p > 0);
+    const lab = x => byYear ? (x.p % 12 === 0 ? 'Ano ' + x.p/12 : 'Mês ' + x.p) : 'Mês ' + x.p;
+    $('t-per').textContent = byYear ? 'Ano' : 'Mês';
+    $('tbody').innerHTML = pts.map(x => `<tr><td>${lab(x)}</td><td>${brl(x.inv)}</td><td>${brl(x.bal-x.inv)}</td><td>${brl(x.bal)}</td></tr>`).join('');
+    draw(pts, lab, byYear);
+  }
+  function draw(pts, lab, byYear){
+    const el = $('chart'), tip = $('ctip');
+    el.querySelector('svg')?.remove();
+    if (!pts.length) return;
+    const W = Math.max(el.clientWidth, 280), H = W < 500 ? 240 : 300, L = 56, R = 8, T = 10, B = 28;
+    const max = Math.max(...pts.map(x => Math.max(x.bal, x.inv)), 1);
+    const step = Math.pow(10, Math.floor(Math.log10(max/4)));
+    const nice = [1,2,2.5,5,10].map(s => s*step).find(s => max/s <= 5);
+    const top = Math.ceil(max/nice)*nice;
+    const y = v => T + (H-T-B) * (1 - v/top);
+    const cw = (W-L-R) / pts.length, bw = Math.max(Math.min(cw*0.62, 28), 2);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do dinheiro investido e dos juros ao longo do tempo">`;
+    for (let v = 0; v <= top + 1e-9; v += nice) s += `<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v === 0 ? '0' : short(v)}</text>`;
+    const every = Math.ceil(pts.length / Math.max(Math.floor((W-L-R)/40), 1));
+    pts.forEach((x, k) => {
+      const cx = L + cw*k + cw/2, x0 = cx - bw/2;
+      const yi = y(Math.min(x.inv, x.bal)), yb = y(x.bal), y0 = y(0);
+      const jur = x.bal - x.inv, rr = Math.min(4, bw/2);
+      s += `<g class="col" tabindex="0" data-k="${k}"><rect class="hit" x="${L+cw*k}" y="${T}" width="${cw}" height="${H-T-B}" fill="transparent"/>`;
+      // investido (base) — topo arredondado só se não houver juros em cima
+      const hInv = y0 - yi;
+      if (hInv > 0) s += jur > 0 && (yi - yb) > 2 ? `<rect x="${x0}" y="${yi}" width="${bw}" height="${hInv}" fill="${C_INV}"/>` : `<path d="M${x0} ${y0}V${yi+rr}q0 -${rr} ${rr} -${rr}h${bw-2*rr}q${rr} 0 ${rr} ${rr}V${y0}z" fill="${C_INV}"/>`;
+      if (jur > 0 && (yi - yb) > 2) { const h = yi - 2 - yb; s += `<path d="M${x0} ${yi-2}V${yb+rr}q0 -${rr} ${rr} -${rr}h${bw-2*rr}q${rr} 0 ${rr} ${rr}V${yi-2}z" fill="${C_JUR}"/>`; }
+      if (k % every === 0 || k === pts.length-1) { if (k === pts.length-1 || (pts.length-1-k) >= every*0.6) s += `<text class="axis" x="${cx}" y="${H-8}" text-anchor="middle">${byYear ? (x.p%12===0 ? x.p/12 : nf(x.p/12,1)) : x.p}</text>`; }
+      s += `</g>`;
+    });
+    s += `<text class="axis" x="${W-R}" y="${H+14}" text-anchor="end">${byYear ? 'anos' : 'meses'}</text></svg>`;
+    el.insertAdjacentHTML('afterbegin', s);
+    const svg = el.querySelector('svg');
+    const show = g => {
+      const x = pts[+g.dataset.k];
+      tip.innerHTML = `<b>${lab(x)}</b><br><i style="background:${C_INV}"></i>Investido: ${brl(x.inv)}<br><i style="background:${C_JUR}"></i>Juros: ${brl(x.bal-x.inv)}<br><b>Total: ${brl(x.bal)}</b>`;
+      const sc = svg.getBoundingClientRect().width / W, k = +g.dataset.k;
+      let left = (L + cw*k + cw/2) * sc + 14; tip.style.opacity = 1;
+      if (left + tip.offsetWidth > el.clientWidth) left = (L + cw*k + cw/2) * sc - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + 'px'; tip.style.top = '8px';
+    };
+    svg.querySelectorAll('.col').forEach(g => {
+      g.addEventListener('mouseenter', () => show(g)); g.addEventListener('focus', () => show(g));
+      g.addEventListener('click', () => show(g));
+      g.addEventListener('mouseleave', () => tip.style.opacity = 0); g.addEventListener('blur', () => tip.style.opacity = 0);
+    });
+  }
+  ['c-ini','c-ap','c-tx','c-n'].forEach(id => $(id).addEventListener('input', comp));
+  ['c-txp','c-np'].forEach(id => $(id).addEventListener('change', comp));
+  document.querySelectorAll('.money').forEach(inp => inp.addEventListener('blur', () => { inp.value = nf(Math.max(parse(inp.value),0)); }));
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(comp, 150); });
+  comp();
 }
 </script>
 </body>
