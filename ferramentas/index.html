@@ -232,6 +232,7 @@
             <div class="cf-field"><label for="m-meta">Qual a sua meta? (R$)</label><input id="m-meta" class="money" inputmode="decimal" autocomplete="off" value="100.000,00"></div>
             <div class="cf-field"><label for="m-tx">Qual é a rentabilidade anual? (%)</label><input id="m-tx" inputmode="decimal" autocomplete="off" value="10"></div>
             <div class="cf-field"><label for="m-n">Quanto tempo? (anos)</label><input id="m-n" inputmode="numeric" autocomplete="off" value="10"></div>
+            <div class="cf-field"><label for="m-re">Reajuste dos aportes (%) <small>ao ano</small></label><input id="m-re" inputmode="decimal" autocomplete="off" value="0"></div>
           </div>
           <div>
             <div class="big-result" aria-live="polite"><div class="lbl">Você precisa investir</div><p class="val" id="m-res">–</p></div>
@@ -396,13 +397,19 @@
     const r = Math.max(parse($('m-tx').value) / 100, -0.9999);
     const n = Math.round(Math.max(parse($('m-n').value), 0) * 12);
     if (!fv || !n){ $('m-res').innerHTML = '–'; $('m-tip').innerHTML = 'Preencha a meta e o tempo para ver o resultado.'; return; }
+    const g = Math.max(parse($('m-re').value) / 100, -0.99);
     const i = Math.pow(1 + r, 1/12) - 1;
-    const pmt = Math.abs(i) < 1e-12 ? fv / n : fv * i / (Math.pow(1 + i, n) - 1);
-    const inv = pmt * n, jur = fv - inv, anos = n / 12;
+    // valor futuro de R$ 1 de aporte inicial, que sobe g a cada 12 meses (aportes no fim do mês)
+    let S = 0, A = 0;
+    for (let k = 1; k <= n; k++){ const f = Math.pow(1 + g, Math.floor((k-1)/12)); S = S*(1+i) + f; A += f; }
+    const pmt = fv / S, inv = pmt * A, jur = fv - inv, anos = n / 12;
+    const ultimo = pmt * Math.pow(1 + g, Math.ceil(n/12) - 1);
+    const tAnos = `${nf(anos, anos % 1 ? 1 : 0)} ${anos === 1 ? 'ano' : 'anos'}`;
     $('m-res').innerHTML = brl(pmt) + ' <small>por mês</small>';
-    $('m-tip').innerHTML = `Investindo esse valor todo mês por ${nf(anos, anos % 1 ? 1 : 0)} ${anos === 1 ? 'ano' : 'anos'}, você coloca <b>${brl(inv)}</b> do seu bolso${jur > 0 ? ` e os juros completam <b>${brl(jur)}</b>` : ''} para chegar em ${brl(fv)}.`;
+    const reaj = g !== 0 && n > 12 ? `Comece com esse valor e aumente o aporte em ${(+(g*100).toFixed(2)).toLocaleString('pt-BR')}% a cada ano: no último ano, ele será de <b>${brl(ultimo)}</b> por mês. ` : `Investindo esse valor todo mês por ${tAnos}, `;
+    $('m-tip').innerHTML = reaj + `${g !== 0 && n > 12 ? 'No total, você' : 'você'} coloca <b>${brl(inv)}</b> do seu bolso${jur > 0 ? ` e os juros completam <b>${brl(jur)}</b>` : ''} para chegar em ${brl(fv)}.`;
   }
-  ['m-meta','m-tx','m-n'].forEach(id => $(id).addEventListener('input', meta));
+  ['m-meta','m-tx','m-n','m-re'].forEach(id => $(id).addEventListener('input', meta));
   meta();
 }
 </script>
