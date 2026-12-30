@@ -298,6 +298,11 @@ footer .verse-wrap{display:block;margin-top:26px;padding-top:20px;border-top:1px
 .show-logo img{width:100%;max-width:340px;height:auto}
 .show .show-btn{margin-top:26px;background:var(--ink);color:#fff;border-color:var(--ink)}
 .show .show-btn:hover{background:#2a2925;border-color:#2a2925;color:#fff}
+.show-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.show-ctas .show-btn{margin-top:0}
+.show .show-site{background:transparent;color:var(--ink);border-color:var(--ink)}
+.show .show-site svg{fill:none}
+.show .show-site:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 .show{background:var(--paper);color:var(--ink)}
 .show .eyebrow{color:var(--ink)}
